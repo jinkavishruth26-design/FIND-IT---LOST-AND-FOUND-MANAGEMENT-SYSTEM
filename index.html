@@ -792,6 +792,7 @@ render();
 .nav,.otabs{position:relative}.nav button,.otabs button{position:relative;z-index:1;transition:color var(--mi-fast) ease,background-color var(--mi-fast) ease,transform var(--mi-fast) var(--mi-ease)}.mi-nav-pill{position:absolute;top:0;left:0;border-radius:12px;background:linear-gradient(135deg,#e4f2ff,#d9ecff);box-shadow:inset 0 0 0 1px rgba(20,123,209,.16);pointer-events:none;z-index:0;transition:transform var(--mi-med) var(--mi-spring),width var(--mi-med) var(--mi-spring),height var(--mi-med) var(--mi-spring),opacity var(--mi-fast) ease}.nav button.active{background:transparent!important;color:#0e5ca0}
 @keyframes miSquash{0%{transform:scale(1)}35%{transform:scale(1.24,.78)}65%{transform:scale(.9,1.12)}100%{transform:scale(1)}}input[type="checkbox"]{transition:transform var(--mi-fast) var(--mi-spring)}input[type="checkbox"]:checked{animation:miSquash 340ms var(--mi-spring)}
 @keyframes miPopOrigin{from{opacity:0;transform:scale(.92) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}#ownerModal:not(.hidden) .omb{animation:miPopOrigin 260ms var(--mi-spring);transform-origin:center top}
+.mi-magnetic{will-change:transform;transition:transform var(--mi-med) var(--mi-ease),box-shadow var(--mi-med) var(--mi-ease),filter var(--mi-fast) ease}
 </style>
 <script id="ui-micro-interactions-js">
 (()=>{
@@ -799,6 +800,7 @@ const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion
 const isTouch=window.matchMedia&&window.matchMedia('(hover: none)').matches;
 const _sr=document.getElementById("homeSearchResults"),_si=document.getElementById("homeItemSearch");if(_si&&_sr&&!reduceMotion){let _st=null;_si.addEventListener("input",()=>{clearTimeout(_st);_st=setTimeout(()=>{_sr.style.opacity="0.82";requestAnimationFrame(()=>{_sr.style.transition="opacity 220ms ease";_sr.style.opacity="1"})},30)},{passive:true})}
 const _nav=document.getElementById("nav");let _pill=null;function syncNavPill(){if(!_nav)return;const a=_nav.querySelector("button.active");if(!a||a.classList.contains("hidden")){if(_pill)_pill.style.opacity="0";return}if(!_pill){_pill=document.createElement("div");_pill.className="mi-nav-pill";_pill.setAttribute("aria-hidden","true");_nav.prepend(_pill)}_pill.style.opacity="1";_pill.style.width=a.offsetWidth+"px";_pill.style.height=a.offsetHeight+"px";_pill.style.transform="translate3d("+a.offsetLeft+"px,"+a.offsetTop+"px,0)"}window.addEventListener("resize",syncNavPill,{passive:true});requestAnimationFrame(syncNavPill);
+if(!reduceMotion&&!isTouch){document.addEventListener("pointermove",e=>{const b=e.target.closest(".primary");if(b&&!b.disabled){const r=b.getBoundingClientRect();b.classList.add("mi-magnetic");b.style.transform="translate3d("+((e.clientX-(r.left+r.width/2))*0.12).toFixed(1)+"px,"+((e.clientY-(r.top+r.height/2))*0.16).toFixed(1)+"px,0)"}},{passive:true});document.addEventListener("pointerout",e=>{const b=e.target.closest(".primary");if(b&&(!e.relatedTarget||!b.contains(e.relatedTarget)))b.style.transform=""},{passive:true})}
 })();
 </script>
 </body></html>
