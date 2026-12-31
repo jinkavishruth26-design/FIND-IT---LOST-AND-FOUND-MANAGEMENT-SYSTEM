@@ -797,6 +797,7 @@ render();
 .mi-tilt{will-change:transform;transition:transform var(--mi-med) var(--mi-ease),box-shadow var(--mi-med) var(--mi-ease)}
 .mi-hold{position:relative;overflow:hidden}.mi-hold::before{content:"";position:absolute;inset:0;background:rgba(239,64,86,.16);transform:scaleX(0);transform-origin:left center;pointer-events:none;transition:transform 480ms linear}.mi-hold.is-holding::before{transform:scaleX(1)}
 @keyframes miFloatUp{0%{opacity:1;transform:translate(-50%,0) scale(.6)}50%{opacity:1;transform:translate(calc(-50% + var(--mi-dx,0px)),-28px) scale(1.15)}100%{opacity:0;transform:translate(calc(-50% + var(--mi-dx,0px)),-58px) scale(.85)}}.mi-heart{position:fixed;pointer-events:none;z-index:9999;font-size:18px;line-height:1;animation:miFloatUp 820ms var(--mi-ease) forwards}
+.card,.stat,.itemrow{transition:transform var(--mi-med) var(--mi-ease),box-shadow var(--mi-med) var(--mi-ease),border-color var(--mi-fast) ease}.stat:hover,.itemrow:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(18,52,90,.09);border-color:#c4d8ea}
 </style>
 <script id="ui-micro-interactions-js">
 (()=>{
