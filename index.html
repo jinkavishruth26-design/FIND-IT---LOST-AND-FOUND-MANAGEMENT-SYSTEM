@@ -793,6 +793,7 @@ render();
 @keyframes miSquash{0%{transform:scale(1)}35%{transform:scale(1.24,.78)}65%{transform:scale(.9,1.12)}100%{transform:scale(1)}}input[type="checkbox"]{transition:transform var(--mi-fast) var(--mi-spring)}input[type="checkbox"]:checked{animation:miSquash 340ms var(--mi-spring)}
 @keyframes miPopOrigin{from{opacity:0;transform:scale(.92) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}#ownerModal:not(.hidden) .omb{animation:miPopOrigin 260ms var(--mi-spring);transform-origin:center top}
 .mi-magnetic{will-change:transform;transition:transform var(--mi-med) var(--mi-ease),box-shadow var(--mi-med) var(--mi-ease),filter var(--mi-fast) ease}
+.mi-progress-btn{position:relative;overflow:hidden}.mi-progress-btn::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,rgba(255,255,255,.55),#fff);transition:width 520ms var(--mi-ease)}.mi-progress-btn.is-progressing::after{width:100%}
 </style>
 <script id="ui-micro-interactions-js">
 (()=>{
@@ -801,6 +802,7 @@ const isTouch=window.matchMedia&&window.matchMedia('(hover: none)').matches;
 const _sr=document.getElementById("homeSearchResults"),_si=document.getElementById("homeItemSearch");if(_si&&_sr&&!reduceMotion){let _st=null;_si.addEventListener("input",()=>{clearTimeout(_st);_st=setTimeout(()=>{_sr.style.opacity="0.82";requestAnimationFrame(()=>{_sr.style.transition="opacity 220ms ease";_sr.style.opacity="1"})},30)},{passive:true})}
 const _nav=document.getElementById("nav");let _pill=null;function syncNavPill(){if(!_nav)return;const a=_nav.querySelector("button.active");if(!a||a.classList.contains("hidden")){if(_pill)_pill.style.opacity="0";return}if(!_pill){_pill=document.createElement("div");_pill.className="mi-nav-pill";_pill.setAttribute("aria-hidden","true");_nav.prepend(_pill)}_pill.style.opacity="1";_pill.style.width=a.offsetWidth+"px";_pill.style.height=a.offsetHeight+"px";_pill.style.transform="translate3d("+a.offsetLeft+"px,"+a.offsetTop+"px,0)"}window.addEventListener("resize",syncNavPill,{passive:true});requestAnimationFrame(syncNavPill);
 if(!reduceMotion&&!isTouch){document.addEventListener("pointermove",e=>{const b=e.target.closest(".primary");if(b&&!b.disabled){const r=b.getBoundingClientRect();b.classList.add("mi-magnetic");b.style.transform="translate3d("+((e.clientX-(r.left+r.width/2))*0.12).toFixed(1)+"px,"+((e.clientY-(r.top+r.height/2))*0.16).toFixed(1)+"px,0)"}},{passive:true});document.addEventListener("pointerout",e=>{const b=e.target.closest(".primary");if(b&&(!e.relatedTarget||!b.contains(e.relatedTarget)))b.style.transform=""},{passive:true})}
+["itemForm","feedbackForm"].forEach(id=>{const f=document.getElementById(id);if(f)f.addEventListener("submit",()=>{const b=f.querySelector("button[type=submit],button.primary");if(b&&!reduceMotion){b.classList.add("mi-progress-btn","is-progressing");setTimeout(()=>b.classList.remove("is-progressing"),380)}})})
 })();
 </script>
 </body></html>
