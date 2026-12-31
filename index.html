@@ -802,6 +802,7 @@ render();
 .nav button::after,.section-title h2::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:left center;opacity:.45;transition:transform var(--mi-med) var(--mi-ease)}.nav button:hover::after{transform:scaleX(1)}.section-title h2{position:relative;display:inline-block}.section-title h2::after{left:0;right:0;bottom:-3px;background:var(--blue)}.section-title:hover h2::after{transform:scaleX(1)}
 .mi-progress-btn.is-ticked{background:linear-gradient(135deg,#2eaa68,#1e8750)!important;color:#fff!important}
 .report-card-layout .report-photo,.report-review-photo{transition:transform var(--mi-med) var(--mi-ease),filter var(--mi-fast) ease}.report-card-layout .report-photo:hover,.report-review-photo:hover{transform:scale(1.045)}
+@keyframes miShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}.mi-shake{animation:miShake 360ms ease}
 </style>
 <script id="ui-micro-interactions-js">
 (()=>{
@@ -816,6 +817,7 @@ document.addEventListener("pointerdown",e=>{const b=e.target.closest("#completeR
 document.addEventListener("click",e=>{const b=e.target.closest("[onclick*=\"suggestResolve\"],[onclick*=\"oRes\"],#feedbackForm button[type=submit]");if(!b||reduceMotion)return;const x=e.clientX||window.innerWidth/2,y=e.clientY||window.innerHeight/2;["💙","✨","💚"].forEach((ch,i)=>{const s=document.createElement("span");s.className="mi-heart";s.textContent=ch;s.style.left=x+"px";s.style.top=y+"px";s.style.setProperty("--mi-dx",((i-1)*20)+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),860)})},{passive:true});
 let _sTick=false;window.addEventListener("scroll",()=>{if(_sTick)return;_sTick=true;requestAnimationFrame(()=>{document.body.classList.toggle("is-scrolled",window.scrollY>40);_sTick=false})},{passive:true});
 ["itemForm","feedbackForm"].forEach(id=>{const f=document.getElementById(id);if(f)f.addEventListener("submit",()=>{const b=f.querySelector("button[type=submit],button.primary");if(!b||reduceMotion)return;const orig=b.textContent;setTimeout(()=>{b.classList.add("is-ticked");b.textContent="✓ Done";setTimeout(()=>{b.classList.remove("is-ticked");b.textContent=orig},1100)},380)})})
+if(typeof window.toast==="function"){const _pt=window.toast;window.toast=function(m){const r=_pt.apply(this,arguments);if(!reduceMotion&&/incorrect|invalid|enter |please |denied|required|full|error/i.test(String(m||""))){const af=document.querySelector("#welcomeLoginForm:not(.hidden),#itemForm,#feedbackForm,#ownerModal:not(.hidden) .omb");const t=document.activeElement&&document.activeElement.tagName==="INPUT"?document.activeElement:af;if(t){t.classList.remove("mi-shake");void t.offsetWidth;t.classList.add("mi-shake")}}return r}}
 })();
 </script>
 </body></html>
