@@ -806,6 +806,7 @@ render();
 @keyframes miTabFade{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}.page:not(.hidden){animation:miTabFade 240ms var(--mi-ease)}
 .report-photo-placeholder,.review-photo-placeholder{background:linear-gradient(110deg,#e8f2fb 30%,#f5f9fd 50%,#dce8f4 70%);background-size:200% 100%;animation:miShimmer 2.8s ease-in-out infinite}
 @keyframes miSlideNext{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}@keyframes miSlidePrev{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}.page.mi-slide-next{animation:miSlideNext 280ms var(--mi-ease)}.page.mi-slide-prev{animation:miSlidePrev 280ms var(--mi-ease)}
+@keyframes miCurtain{from{clip-path:inset(0 0 100% 0);opacity:.4}to{clip-path:inset(0 0 0 0);opacity:1}}#app.mi-curtain{animation:miCurtain 460ms var(--mi-ease)}
 </style>
 <script id="ui-micro-interactions-js">
 (()=>{
@@ -822,6 +823,7 @@ let _sTick=false;window.addEventListener("scroll",()=>{if(_sTick)return;_sTick=t
 ["itemForm","feedbackForm"].forEach(id=>{const f=document.getElementById(id);if(f)f.addEventListener("submit",()=>{const b=f.querySelector("button[type=submit],button.primary");if(!b||reduceMotion)return;const orig=b.textContent;setTimeout(()=>{b.classList.add("is-ticked");b.textContent="✓ Done";setTimeout(()=>{b.classList.remove("is-ticked");b.textContent=orig},1100)},380)})})
 if(typeof window.toast==="function"){const _pt=window.toast;window.toast=function(m){const r=_pt.apply(this,arguments);if(!reduceMotion&&/incorrect|invalid|enter |please |denied|required|full|error/i.test(String(m||""))){const af=document.querySelector("#welcomeLoginForm:not(.hidden),#itemForm,#feedbackForm,#ownerModal:not(.hidden) .omb");const t=document.activeElement&&document.activeElement.tagName==="INPUT"?document.activeElement:af;if(t){t.classList.remove("mi-shake");void t.offsetWidth;t.classList.add("mi-shake")}}return r}}
 const _po=["home","cases","registration","history","stories","profile","settings","feedback","report"];let _lp="home";if(typeof window.go==="function"){const _pg=window.go;window.go=function(p){const fi=_po.indexOf(_lp),ti=_po.indexOf(p),r=_pg.apply(this,arguments),el=document.getElementById("page-"+p);if(el&&!reduceMotion&&!el.classList.contains("hidden")){el.classList.remove("mi-slide-next","mi-slide-prev");void el.offsetWidth;el.classList.add(ti<fi?"mi-slide-prev":"mi-slide-next")}_lp=p;requestAnimationFrame(syncNavPill);return r}}
+if(typeof window.completeLogin==="function"){const _pl=window.completeLogin;window.completeLogin=function(){const r=_pl.apply(this,arguments),a=document.getElementById("app");if(a&&!reduceMotion){a.classList.remove("mi-curtain");void a.offsetWidth;a.classList.add("mi-curtain")}requestAnimationFrame(()=>setTimeout(syncNavPill,40));return r}}
 })();
 </script>
 </body></html>
