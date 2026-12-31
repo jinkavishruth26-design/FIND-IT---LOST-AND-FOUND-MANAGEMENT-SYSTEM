@@ -788,12 +788,13 @@ render();
 :root{--mi-ease:cubic-bezier(.22,1,.36,1);--mi-spring:cubic-bezier(.34,1.56,.64,1);--mi-fast:180ms;--mi-med:320ms}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}.mi-magnetic,.mi-tilt,.mi-skeleton,.report-photo-placeholder,.review-photo-placeholder{transform:none!important;animation:none!important}.mi-heart{display:none!important}}
 #homeItemSearch,#caseSearch,#smartSearch{transition:transform var(--mi-med) var(--mi-ease),box-shadow var(--mi-med) var(--mi-ease),border-color var(--mi-fast) ease,background-color var(--mi-fast) ease}#homeItemSearch:focus,#caseSearch:focus,#smartSearch:focus{transform:scale(1.015);border-color:var(--blue);box-shadow:0 0 0 4px rgba(20,123,209,.14),0 8px 20px rgba(18,52,90,.08);outline:none}
+@keyframes miShimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}.mi-skeleton{height:14px;border-radius:8px;margin:8px 0;background:linear-gradient(90deg,#e7eef5 25%,#f4f8fc 50%,#e7eef5 75%);background-size:200% 100%;animation:miShimmer 1.15s ease-in-out infinite}
 </style>
 <script id="ui-micro-interactions-js">
 (()=>{
 const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isTouch=window.matchMedia&&window.matchMedia('(hover: none)').matches;
-
+const _sr=document.getElementById("homeSearchResults"),_si=document.getElementById("homeItemSearch");if(_si&&_sr&&!reduceMotion){let _st=null;_si.addEventListener("input",()=>{clearTimeout(_st);_st=setTimeout(()=>{_sr.style.opacity="0.82";requestAnimationFrame(()=>{_sr.style.transition="opacity 220ms ease";_sr.style.opacity="1"})},30)},{passive:true})}
 })();
 </script>
 </body></html>
