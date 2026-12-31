@@ -799,6 +799,7 @@ render();
 @keyframes miFloatUp{0%{opacity:1;transform:translate(-50%,0) scale(.6)}50%{opacity:1;transform:translate(calc(-50% + var(--mi-dx,0px)),-28px) scale(1.15)}100%{opacity:0;transform:translate(calc(-50% + var(--mi-dx,0px)),-58px) scale(.85)}}.mi-heart{position:fixed;pointer-events:none;z-index:9999;font-size:18px;line-height:1;animation:miFloatUp 820ms var(--mi-ease) forwards}
 .card,.stat,.itemrow{transition:transform var(--mi-med) var(--mi-ease),box-shadow var(--mi-med) var(--mi-ease),border-color var(--mi-fast) ease}.stat:hover,.itemrow:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(18,52,90,.09);border-color:#c4d8ea}
 .topbar{transition:padding var(--mi-med) var(--mi-ease),box-shadow var(--mi-med) var(--mi-ease)}.brand{transition:font-size var(--mi-med) var(--mi-ease),transform var(--mi-med) var(--mi-ease);transform-origin:left center}body.is-scrolled .topbar{padding-top:8px;padding-bottom:8px;box-shadow:0 6px 22px rgba(18,52,90,.08)}body.is-scrolled .brand{transform:scale(.93)}
+.nav button::after,.section-title h2::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:left center;opacity:.45;transition:transform var(--mi-med) var(--mi-ease)}.nav button:hover::after{transform:scaleX(1)}.section-title h2{position:relative;display:inline-block}.section-title h2::after{left:0;right:0;bottom:-3px;background:var(--blue)}.section-title:hover h2::after{transform:scaleX(1)}
 </style>
 <script id="ui-micro-interactions-js">
 (()=>{
