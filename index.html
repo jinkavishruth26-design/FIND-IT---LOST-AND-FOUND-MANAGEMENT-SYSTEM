@@ -800,6 +800,7 @@ render();
 .card,.stat,.itemrow{transition:transform var(--mi-med) var(--mi-ease),box-shadow var(--mi-med) var(--mi-ease),border-color var(--mi-fast) ease}.stat:hover,.itemrow:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(18,52,90,.09);border-color:#c4d8ea}
 .topbar{transition:padding var(--mi-med) var(--mi-ease),box-shadow var(--mi-med) var(--mi-ease)}.brand{transition:font-size var(--mi-med) var(--mi-ease),transform var(--mi-med) var(--mi-ease);transform-origin:left center}body.is-scrolled .topbar{padding-top:8px;padding-bottom:8px;box-shadow:0 6px 22px rgba(18,52,90,.08)}body.is-scrolled .brand{transform:scale(.93)}
 .nav button::after,.section-title h2::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:left center;opacity:.45;transition:transform var(--mi-med) var(--mi-ease)}.nav button:hover::after{transform:scaleX(1)}.section-title h2{position:relative;display:inline-block}.section-title h2::after{left:0;right:0;bottom:-3px;background:var(--blue)}.section-title:hover h2::after{transform:scaleX(1)}
+.mi-progress-btn.is-ticked{background:linear-gradient(135deg,#2eaa68,#1e8750)!important;color:#fff!important}
 </style>
 <script id="ui-micro-interactions-js">
 (()=>{
@@ -813,6 +814,7 @@ if(!reduceMotion&&!isTouch){document.addEventListener("pointermove",e=>{const c=
 document.addEventListener("pointerdown",e=>{const b=e.target.closest("#completeRefreshBtn,[onclick*=\"oDel\"],[onclick*=\"oReset\"],[onclick*=\"rmOwner\"]");if(b&&!reduceMotion)b.classList.add("mi-hold","is-holding")},{passive:true});["pointerup","pointercancel","pointerleave"].forEach(ev=>document.addEventListener(ev,()=>document.querySelectorAll(".mi-hold.is-holding").forEach(b=>b.classList.remove("is-holding")),{passive:true}));
 document.addEventListener("click",e=>{const b=e.target.closest("[onclick*=\"suggestResolve\"],[onclick*=\"oRes\"],#feedbackForm button[type=submit]");if(!b||reduceMotion)return;const x=e.clientX||window.innerWidth/2,y=e.clientY||window.innerHeight/2;["💙","✨","💚"].forEach((ch,i)=>{const s=document.createElement("span");s.className="mi-heart";s.textContent=ch;s.style.left=x+"px";s.style.top=y+"px";s.style.setProperty("--mi-dx",((i-1)*20)+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),860)})},{passive:true});
 let _sTick=false;window.addEventListener("scroll",()=>{if(_sTick)return;_sTick=true;requestAnimationFrame(()=>{document.body.classList.toggle("is-scrolled",window.scrollY>40);_sTick=false})},{passive:true});
+["itemForm","feedbackForm"].forEach(id=>{const f=document.getElementById(id);if(f)f.addEventListener("submit",()=>{const b=f.querySelector("button[type=submit],button.primary");if(!b||reduceMotion)return;const orig=b.textContent;setTimeout(()=>{b.classList.add("is-ticked");b.textContent="✓ Done";setTimeout(()=>{b.classList.remove("is-ticked");b.textContent=orig},1100)},380)})})
 })();
 </script>
 </body></html>
