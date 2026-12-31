@@ -789,12 +789,14 @@ render();
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}.mi-magnetic,.mi-tilt,.mi-skeleton,.report-photo-placeholder,.review-photo-placeholder{transform:none!important;animation:none!important}.mi-heart{display:none!important}}
 #homeItemSearch,#caseSearch,#smartSearch{transition:transform var(--mi-med) var(--mi-ease),box-shadow var(--mi-med) var(--mi-ease),border-color var(--mi-fast) ease,background-color var(--mi-fast) ease}#homeItemSearch:focus,#caseSearch:focus,#smartSearch:focus{transform:scale(1.015);border-color:var(--blue);box-shadow:0 0 0 4px rgba(20,123,209,.14),0 8px 20px rgba(18,52,90,.08);outline:none}
 @keyframes miShimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}.mi-skeleton{height:14px;border-radius:8px;margin:8px 0;background:linear-gradient(90deg,#e7eef5 25%,#f4f8fc 50%,#e7eef5 75%);background-size:200% 100%;animation:miShimmer 1.15s ease-in-out infinite}
+.nav,.otabs{position:relative}.nav button,.otabs button{position:relative;z-index:1;transition:color var(--mi-fast) ease,background-color var(--mi-fast) ease,transform var(--mi-fast) var(--mi-ease)}.mi-nav-pill{position:absolute;top:0;left:0;border-radius:12px;background:linear-gradient(135deg,#e4f2ff,#d9ecff);box-shadow:inset 0 0 0 1px rgba(20,123,209,.16);pointer-events:none;z-index:0;transition:transform var(--mi-med) var(--mi-spring),width var(--mi-med) var(--mi-spring),height var(--mi-med) var(--mi-spring),opacity var(--mi-fast) ease}.nav button.active{background:transparent!important;color:#0e5ca0}
 </style>
 <script id="ui-micro-interactions-js">
 (()=>{
 const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isTouch=window.matchMedia&&window.matchMedia('(hover: none)').matches;
 const _sr=document.getElementById("homeSearchResults"),_si=document.getElementById("homeItemSearch");if(_si&&_sr&&!reduceMotion){let _st=null;_si.addEventListener("input",()=>{clearTimeout(_st);_st=setTimeout(()=>{_sr.style.opacity="0.82";requestAnimationFrame(()=>{_sr.style.transition="opacity 220ms ease";_sr.style.opacity="1"})},30)},{passive:true})}
+const _nav=document.getElementById("nav");let _pill=null;function syncNavPill(){if(!_nav)return;const a=_nav.querySelector("button.active");if(!a||a.classList.contains("hidden")){if(_pill)_pill.style.opacity="0";return}if(!_pill){_pill=document.createElement("div");_pill.className="mi-nav-pill";_pill.setAttribute("aria-hidden","true");_nav.prepend(_pill)}_pill.style.opacity="1";_pill.style.width=a.offsetWidth+"px";_pill.style.height=a.offsetHeight+"px";_pill.style.transform="translate3d("+a.offsetLeft+"px,"+a.offsetTop+"px,0)"}window.addEventListener("resize",syncNavPill,{passive:true});requestAnimationFrame(syncNavPill);
 })();
 </script>
 </body></html>
