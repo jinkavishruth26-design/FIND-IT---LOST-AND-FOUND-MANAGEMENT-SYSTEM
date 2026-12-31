@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -782,6 +782,18 @@ render();
  const r0=window.render;
  if(typeof r0==='function'){try{render=function(){r0.apply(this,arguments);updateCertMeta()}}catch(e){}}
  updateCertMeta();
+})();
+</script>
+<style id="ui-micro-interactions">
+:root{--mi-ease:cubic-bezier(.22,1,.36,1);--mi-spring:cubic-bezier(.34,1.56,.64,1);--mi-fast:180ms;--mi-med:320ms}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}.mi-magnetic,.mi-tilt,.mi-skeleton,.report-photo-placeholder,.review-photo-placeholder{transform:none!important;animation:none!important}.mi-heart{display:none!important}}
+#homeItemSearch,#caseSearch,#smartSearch{transition:transform var(--mi-med) var(--mi-ease),box-shadow var(--mi-med) var(--mi-ease),border-color var(--mi-fast) ease,background-color var(--mi-fast) ease}#homeItemSearch:focus,#caseSearch:focus,#smartSearch:focus{transform:scale(1.015);border-color:var(--blue);box-shadow:0 0 0 4px rgba(20,123,209,.14),0 8px 20px rgba(18,52,90,.08);outline:none}
+</style>
+<script id="ui-micro-interactions-js">
+(()=>{
+const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isTouch=window.matchMedia&&window.matchMedia('(hover: none)').matches;
+
 })();
 </script>
 </body></html>
